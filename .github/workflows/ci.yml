@@ -83,6 +83,11 @@ jobs:
           --health-timeout=5s
           --health-retries=5
 
+    env:
+      RAILS_ENV: test
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/billetto_events_test
+      CLERK_SECRET_KEY: sk_test_ci_placeholder
+
     steps:
       - name: Install system dependencies
         run: |
@@ -102,9 +107,6 @@ jobs:
         run: google-chrome --version
 
       - name: Run database preparation and RSpec
-        env:
-          RAILS_ENV: test
-          DATABASE_URL: postgres://postgres:postgres@localhost:5432/billetto_events_test
         run: |
           bin/rails db:prepare
           bundle exec rspec

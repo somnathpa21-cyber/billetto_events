@@ -1,8 +1,10 @@
 Clerk.configure do |config|
   config.secret_key =
+    ENV["CLERK_SECRET_KEY"].presence ||
     Rails.application.credentials.dig(:clerk, :secret_key)
 
   config.publishable_key =
+    ENV["CLERK_PUBLISHABLE_KEY"].presence ||
     Rails.application.credentials.dig(:clerk, :publishable_key)
 end
 
