@@ -5,7 +5,7 @@ Rails.application.routes.draw do
   get "/sign-up", to: "clerk#sign_up"
   get "/auth-status", to: "clerk#status"
 
-  resources :events, only: [:index] do
+  resources :events, only: [ :index ] do
     post :like, to: "voting#like"
     post :dislike, to: "voting#dislike"
   end

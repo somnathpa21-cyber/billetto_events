@@ -19,7 +19,7 @@ RSpec.describe Billetto::Importer do
 
   let(:api_response) do
     {
-      "data" => [event_data],
+      "data" => [ event_data ],
       "total" => 1,
       "has_more" => false
     }
@@ -89,7 +89,7 @@ RSpec.describe Billetto::Importer do
         allow(client).to receive(:fetch_events)
           .with(limit: 10, after: nil)
           .and_return(
-            "data" => [event_without_startdate],
+            "data" => [ event_without_startdate ],
             "total" => 1,
             "has_more" => false
           )
@@ -119,7 +119,7 @@ RSpec.describe Billetto::Importer do
 
       let(:first_page) do
         {
-          "data" => [event_data],
+          "data" => [ event_data ],
           "total" => 2,
           "has_more" => true,
           "next_url" => "https://billetto.dk/api/v3/public/events?after=2099841&limit=10"
@@ -128,7 +128,7 @@ RSpec.describe Billetto::Importer do
 
       let(:second_page) do
         {
-          "data" => [second_event_data],
+          "data" => [ second_event_data ],
           "total" => 2,
           "has_more" => false
         }
@@ -160,7 +160,7 @@ RSpec.describe Billetto::Importer do
         allow(client).to receive(:fetch_events)
           .with(limit: 10, after: nil)
           .and_return(
-            "data" => [event_data],
+            "data" => [ event_data ],
             "total" => 2,
             "has_more" => true
           )
