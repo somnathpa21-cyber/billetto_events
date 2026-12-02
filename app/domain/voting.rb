@@ -4,8 +4,8 @@ module Voting
     projector = VoteProjector.new
 
     [
-      [projector, Events::EventLiked],
-      [projector, Events::EventDisliked]
+      [ projector, Events::EventLiked ],
+      [ projector, Events::EventDisliked ]
     ]
   end
 end

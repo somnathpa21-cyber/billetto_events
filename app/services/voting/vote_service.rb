@@ -45,7 +45,7 @@ module Voting
       )
 
       event_store.link(
-        [event.event_id],
+        [ event.event_id ],
         stream_name: event.stream_names.last
       )
 

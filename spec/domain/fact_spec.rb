@@ -8,7 +8,7 @@ class FactSpecEvent < Fact
   }.freeze
 
   def stream_names
-    ["TestEvent$#{data.fetch(:event_id)}"]
+    [ "TestEvent$#{data.fetch(:event_id)}" ]
   end
 end
 
@@ -80,7 +80,7 @@ RSpec.describe Fact do
         }
       )
 
-      expect(event.stream_names).to eq(["TestEvent$100"])
+      expect(event.stream_names).to eq([ "TestEvent$100" ])
     end
 
     it "raises when a subclass does not implement stream_names" do

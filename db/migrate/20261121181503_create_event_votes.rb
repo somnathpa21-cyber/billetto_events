@@ -10,9 +10,9 @@ class CreateEventVotes < ActiveRecord::Migration[8.1]
     end
 
     add_index :event_votes,
-              [:event_id, :user_id],
+              [ :event_id, :user_id ],
               unique: true
 
-    add_index :event_votes, [:event_id, :vote]
+    add_index :event_votes, [ :event_id, :vote ]
   end
 end
