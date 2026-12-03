@@ -11,11 +11,6 @@ RSpec.describe "Events", type: :system do
         starts_at: 2.days.from_now
       )
 
-      puts "CI: #{ENV['CI'].inspect}"
-      puts "Capybara app_host: #{Capybara.app_host.inspect}"
-      puts "Capybara server_host: #{Capybara.server_host.inspect}"
-      puts "Capybara server_port: #{Capybara.server_port.inspect}"
-      puts "Events path: #{events_path.inspect}"
       visit events_path
 
       expect(page).to have_content("Ruby Conference 2026")

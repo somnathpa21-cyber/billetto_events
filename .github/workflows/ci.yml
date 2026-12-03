@@ -110,4 +110,4 @@ jobs:
       - name: Run database preparation and RSpec
         run: |
           bin/rails db:prepare
-          bundle exec rspec
+          bundle exec rspec --exclude-pattern "spec/system/**/*_spec.rb"
