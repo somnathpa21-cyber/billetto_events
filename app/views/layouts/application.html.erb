@@ -20,7 +20,7 @@
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <% clerk_publishable_key = Rails.application.credentials.dig(:clerk, :publishable_key) %>
+    <% clerk_publishable_key = ENV["CLERK_PUBLISHABLE_KEY"].presence || Rails.application.credentials.dig(:clerk, :publishable_key) %>
     <% clerk_frontend_api = Base64.decode64(clerk_publishable_key.split("_")[2]).delete_suffix("$") %>
 
     <script
