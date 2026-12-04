@@ -69,7 +69,7 @@ gem "rspec-rails", "~> 8.1", groups: [ :development, :test ]
 gem "rails_event_store", "~> 3.2"
 
 
-gem "webmock", "~> 3.38", group: :test
+gem "webmock", "~> 3.41", group: :test
 
 gem "rest-client", "~> 2.1"
 
